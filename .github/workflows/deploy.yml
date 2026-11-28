@@ -32,6 +32,7 @@ jobs:
           # Repository variable (Settings → Secrets and variables → Actions → Variables).
           # Vite base path (use / on a custom domain).
           VITE_BASE: ${{ vars.BASE }}
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

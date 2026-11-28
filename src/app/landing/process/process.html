@@ -1,0 +1,17 @@
+<section class="et-light" id="process" aria-labelledby="process-title">
+  <div class="et-container inner">
+    <div class="title">
+      <span class="et-label">05 Як працюємо</span>
+      <h2 class="et-h2" id="process-title">Графік у днях, а не «в найкоротші терміни»</h2>
+    </div>
+    <ol>
+      @for (step of steps; track step.title) {
+        <li>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="day">{{ step.day }}</span>
+          <strong>{{ step.title }}</strong>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

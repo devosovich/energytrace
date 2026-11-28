@@ -1,0 +1,57 @@
+<footer class="et-dark footer">
+  <div class="et-container inner">
+    <div class="columns">
+      <div class="brand">
+        <a class="home" routerLink="/" fragment="top" aria-label="EnergyTrace — на початок"><app-logo knockout="var(--et-footer)" /></a>
+        <p class="about">Сонячні станції та системи накопичення енергії для виробництв. Від аудиту до сервісу, з живим моніторингом кожного кіловата.</p>
+        <span class="online"><span class="dot" aria-hidden="true"></span>[N] об’єктів онлайн</span>
+      </div>
+
+      <nav class="links" aria-label="Навігація сайтом">
+        <span class="et-label">Навігація</span>
+        <a routerLink="/" fragment="products">СЕС і УЗЕ</a>
+        <a routerLink="/" fragment="storage">Як УЗЕ заробляє</a>
+        <a routerLink="/" fragment="cases">Кейси в цифрах</a>
+        <a routerLink="/" fragment="finance">Фінансування</a>
+        <a routerLink="/" fragment="process">Як ми працюємо</a>
+        <a routerLink="/" fragment="engineer">Зв’язатися з інженером</a>
+      </nav>
+
+      <address class="contacts">
+        <span class="et-label">Контакти</span>
+        <div class="contact">
+          <span>Відділ продажів</span>
+          <a class="phone" [href]="config.salesPhone.href">{{ config.salesPhone.label }}</a>
+        </div>
+        <div class="contact">
+          <span>Сервіс 24/7</span>
+          <a class="phone" [href]="config.servicePhone.href">{{ config.servicePhone.label }}</a>
+        </div>
+        <div class="contact">
+          <span>Пошта</span>
+          <a class="email" [href]="emailLink">{{ config.contactEmail }}</a>
+        </div>
+        <div class="contact">
+          <span>Офіс</span>
+          <p class="office">[Місто], [вулиця, будинок]<br />Пн–Пт, [09:00–18:00]</p>
+        </div>
+        <div class="socials">
+          <a [href]="config.telegramUrl" target="_blank" rel="noopener">Telegram</a>
+          <a [href]="config.whatsappUrl" target="_blank" rel="noopener">WhatsApp</a>
+          <a [href]="config.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </address>
+    </div>
+
+    <div class="legal">
+      <span>© 2026 EnergyTrace. Сім’я Trace разом з <a class="sister" [href]="config.sisterBrandUrl" target="_blank" rel="noopener">BerryTrace</a></span>
+      <!-- TODO: the legal documents and the cookie settings do not exist yet; these anchors go nowhere. -->
+      <nav aria-label="Правова інформація">
+        <a routerLink="/" fragment="privacy">Політика конфіденційності</a>
+        <a routerLink="/" fragment="terms">Умови використання</a>
+        <a routerLink="/" fragment="cookies">Налаштування cookies</a>
+        <a class="up" routerLink="/" fragment="top">Нагору ↑</a>
+      </nav>
+    </div>
+  </div>
+</footer>

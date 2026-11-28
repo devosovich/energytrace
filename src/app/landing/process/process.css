@@ -1,0 +1,87 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 20px 0 0;
+  border-top: 3px solid var(--et-night);
+}
+
+li:last-child {
+  border-top-style: dashed;
+}
+
+.dot {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--et-night);
+  border-radius: 50%;
+  background: var(--et-paper);
+}
+
+li:first-child .dot {
+  background: var(--et-impulse);
+}
+
+li:last-child .dot {
+  background: var(--et-night);
+}
+
+.day {
+  color: var(--et-muted);
+  font-family: var(--et-font-mono);
+  font-size: 11px;
+}
+
+strong {
+  color: var(--et-night);
+  font-size: 17px;
+  overflow-wrap: break-word;
+}
+
+/* Narrower than six readable columns: the timeline turns vertical. */
+@media (max-width: 1100px) {
+  ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    padding: 0 0 28px 32px;
+    border-top: 0;
+    border-left: 3px solid var(--et-night);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+    border-left-style: dashed;
+  }
+
+  .dot {
+    top: 0;
+    left: -9px;
+  }
+}

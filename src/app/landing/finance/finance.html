@@ -1,0 +1,41 @@
+<section class="finance" id="finance" aria-labelledby="finance-title">
+  <div class="et-container inner">
+    <div class="text">
+      <span class="et-label">04 Фінансування</span>
+      <h2 class="et-h2" id="finance-title">Три моделі. <span class="et-marker">Поруч, чесно.</span></h2>
+      <p class="intro">Порівнюємо на вашій фінмоделі і рекомендуємо ту, що не заморожує обігові кошти.</p>
+      <div class="tabs" role="tablist" aria-label="Моделі фінансування" aria-orientation="vertical">
+        @for (model of models; track model.id; let i = $index) {
+          <button
+            #tab
+            type="button"
+            role="tab"
+            class="tab"
+            [id]="'finance-tab-' + model.id"
+            [attr.aria-selected]="selected() === i"
+            aria-controls="finance-panel"
+            [attr.tabindex]="selected() === i ? 0 : -1"
+            (click)="select(i)"
+            (keydown)="onKeydown($event)"
+          >
+            <span>{{ model.name }}</span>
+            <span class="tag">{{ model.tag }}</span>
+          </button>
+        }
+      </div>
+    </div>
+    <div class="panel et-dark" role="tabpanel" id="finance-panel" [attr.aria-labelledby]="'finance-tab-' + current().id" tabindex="0">
+      <span class="et-mono et-signal">{{ current().tag }}</span>
+      <h3>{{ current().name }}</h3>
+      <dl>
+        @for (row of current().rows; track row.key) {
+          <div class="row">
+            <dt>{{ row.key }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        }
+      </dl>
+      <a class="et-btn et-btn--lime et-btn--sm calc" routerLink="/" fragment="engineer">Порахувати цю модель</a>
+    </div>
+  </div>
+</section>

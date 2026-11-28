@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px var(--et-gutter);
+  border-bottom: 1px solid rgba(230, 236, 232, 0.1);
+}
+
+.home {
+  display: flex;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nav a {
+  color: var(--et-on-dark-link);
+}
+
+.nav a:hover,
+.phone:hover {
+  color: var(--et-impulse);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.phone {
+  color: var(--et-on-dark);
+  font-family: var(--et-font-mono);
+  font-size: 12px;
+}
+
+.cta {
+  border-radius: 12px;
+}
+
+/* Tablet and phone: the section links get their own full-width row under logo and actions. */
+@media (max-width: 1024px) {
+  .nav {
+    order: 1;
+    width: 100%;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+}
+
+/* Phones: logo and phone number, then the links. The hero button right below replaces the header one. */
+@media (max-width: 640px) {
+  .header {
+    column-gap: 12px;
+    padding-block: 12px;
+  }
+
+  .cta {
+    display: none;
+  }
+
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 11px;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: 13px;
+  }
+}

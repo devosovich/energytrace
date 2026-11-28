@@ -1,0 +1,156 @@
+.inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 48px;
+  align-items: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+h2.et-h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.1;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--et-graphite);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2a4552;
+  color: var(--et-on-dark-link);
+  font-family: var(--et-font-mono);
+  font-size: 9px;
+}
+
+.person-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.person-text strong {
+  color: var(--et-paper);
+}
+
+.person-text span {
+  color: var(--et-on-dark-muted);
+  font-size: 14px;
+}
+
+.form {
+  --et-focus: var(--et-night);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 24px;
+  background: var(--et-paper);
+  color: var(--et-night);
+}
+
+label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid #c9d2ca;
+  border-radius: 12px;
+  background: var(--et-white);
+  color: var(--et-night);
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: var(--et-muted);
+}
+
+input[aria-invalid='true'] {
+  border-color: #a8321c;
+}
+
+input + label,
+.error + label {
+  margin-top: 16px;
+}
+
+.error {
+  margin-top: 6px;
+  color: #a8321c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submit {
+  min-height: 58px;
+  margin-top: 16px;
+  background: var(--et-night);
+  color: var(--et-impulse);
+  font-size: 17px;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Focused only by script, so that it is announced; it is not a control. */
+.success:focus {
+  outline: none;
+}
+
+.success-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--et-impulse);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.success strong {
+  font-family: var(--et-font-head);
+  font-size: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.success p {
+  margin: 0;
+}
+
+.fallback {
+  margin: 16px 0 0;
+  color: var(--et-muted);
+  font-size: 13px;
+}
+
+.fallback a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

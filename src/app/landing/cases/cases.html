@@ -1,0 +1,37 @@
+<section class="et-light" id="cases" aria-labelledby="cases-title">
+  <div class="et-container inner">
+    <div class="title">
+      <span class="et-label">03 Кейси в цифрах</span>
+      <h2 class="et-h2" id="cases-title">Без «економії до 30%». <span class="et-marker">Тільки виміряне.</span></h2>
+    </div>
+    <div class="cards">
+      @for (item of cases; track item.title) {
+        <article class="card">
+          <div class="photo" [style.background]="item.photoColor">{{ item.photo }}</div>
+          <div class="body">
+            <div class="name">
+              <span class="company">[Компанія], [Область]</span>
+              <h3>{{ item.title }}</h3>
+            </div>
+            <dl>
+              @for (metric of item.metrics; track metric.name) {
+                <div>
+                  <dt>{{ metric.name }}</dt>
+                  <dd>{{ metric.value }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="segments">
+      <span class="segments-label" id="segments-label">Працюємо з:</span>
+      <ul aria-labelledby="segments-label">
+        @for (segment of segments; track segment) {
+          <li>{{ segment }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

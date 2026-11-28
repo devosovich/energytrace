@@ -1,10 +1,259 @@
+/*
+ * Fonts are self-hosted (bundled by Vite) instead of loaded from Google Fonts.
+ * Only the weights the site uses are imported; unicode-range keeps unused subsets from downloading.
+ */
+@import '@fontsource/geologica/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/tektur/500.css';
+@import '@fontsource/tektur/600.css';
+@import '@fontsource/tektur/700.css';
+@import '@fontsource/martian-mono/400.css';
+@import '@fontsource/martian-mono/500.css';
+
+/* Brand tokens of the "Пульс" identity. */
+:root {
+  --et-night: #0b1e26; /* Ніч: base, dark sections, ink */
+  --et-graphite: #16303b; /* Графіт: cards on dark */
+  --et-impulse: #c8f03c; /* Імпульс: CTA, signal, storage */
+  --et-sun: #ffb020; /* Сонце: solar, charts only */
+  --et-grid: #4cc3f0; /* Мережа: grid, charts only */
+  --et-outage: #ff9b85;
+  --et-paper: #f4f6f2; /* Папір: light sections */
+  --et-white: #ffffff;
+  --et-text: #24323a;
+  --et-muted: #5a6870;
+  --et-line: #dde3dd;
+  --et-footer: #07161c;
+
+  /* Text on dark surfaces. */
+  --et-on-dark: #e6ece8;
+  --et-on-dark-link: #c9d4d8;
+  --et-on-dark-soft: #a9b8be;
+  --et-on-dark-muted: #8fa2a9;
+  --et-on-dark-line: rgba(230, 236, 232, 0.12);
+
+  --et-font-head: 'Geologica', system-ui, sans-serif;
+  --et-font-body: 'Inter', system-ui, sans-serif;
+  --et-font-label: 'Tektur', system-ui, sans-serif;
+  --et-font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  /* Layout. Breakpoints used across sections: 1024px (tablet), 640px (phone). */
+  --et-gutter: clamp(20px, 5vw, 80px);
+  --et-section-space: clamp(64px, 8vw, 112px);
+
+  /* Focus ring. Lime is invisible on light surfaces, so those switch it to ink. */
+  --et-focus: var(--et-impulse);
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--et-night);
+  color: var(--et-text);
+  font-family: var(--et-font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--et-night);
+  text-decoration: none;
+}
+
+input,
+button {
+  font-family: var(--et-font-body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--et-focus);
+  outline-offset: 2px;
+}
+
+/* Surfaces: set the background, text colour and focus ring together. */
+.et-dark {
+  --et-focus: var(--et-impulse);
+  background: var(--et-night);
+  color: var(--et-on-dark);
+}
+
+.et-light {
+  --et-focus: var(--et-night);
+  background: var(--et-paper);
+  color: var(--et-text);
+}
+
+/* Faint control-room grid behind the header and hero. */
+.et-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(230, 236, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 236, 232, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.et-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--et-section-space) var(--et-gutter);
+}
+
+/* Section label chip. Border and tint follow the text colour. */
+.et-label {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  color: var(--et-muted);
+  font-family: var(--et-font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.et-dark .et-label {
+  color: var(--et-on-dark-muted);
+}
+
+/* Section heading. */
+.et-h2 {
+  margin: 0;
+  color: var(--et-night);
+  font-family: var(--et-font-head);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.et-dark .et-h2 {
+  color: var(--et-paper);
+}
+
+/* Lime marker behind words on light surfaces (lime is never used as text colour there). */
+.et-marker {
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--et-impulse);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.et-signal {
+  color: var(--et-impulse);
+}
+
+.et-mono {
+  font-family: var(--et-font-mono);
+  font-size: 11px;
+}
+
+/* Buttons: 14px radius, lime with ink text, or ink with paper text. */
+.et-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  font-family: var(--et-font-body);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.et-btn--lime {
+  background: var(--et-impulse);
+  color: var(--et-night);
+}
+
+.et-btn--ink {
+  background: var(--et-night);
+  color: var(--et-paper);
+}
+
+.et-btn--ghost {
+  border-color: rgba(230, 236, 232, 0.25);
+  color: var(--et-paper);
+  font-weight: 700;
+}
+
+.et-btn--lg {
+  min-height: 56px;
+  padding: 16px 26px;
+  font-size: 17px;
+}
+
+.et-btn--sm {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+a.et-btn:hover,
+button.et-btn:hover {
+  filter: brightness(1.07);
+}
+
+a.et-btn--ghost:hover {
+  border-color: var(--et-paper);
+}
+
+/*
+ * Scroll reveal (see landing.ts). The section element itself never moves, only its content,
+ * so anchor jumps still land exactly on the section.
+ */
+.et-reveal > * > .et-container > * {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.et-reveal > * > .et-container > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.et-reveal > * > .et-container > :nth-child(n + 3) {
+  transition-delay: 0.2s;
+}
+
+.et-reveal.et-revealed > * > .et-container > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keyboard users can tab into a section before it has scrolled far enough to be revealed. */
+.et-reveal > * > .et-container > :focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -52,6 +52,9 @@ export default defineConfig(({ mode }) => {
     base: env['VITE_BASE'] || '/energytrace/',
     build: {
       target: ['es2020'],
+      // Small font subsets would otherwise become base64 in the stylesheet that is inlined into the
+      // page, so every visitor would download subsets their text never uses.
+      assetsInlineLimit: (file: string) => (/\.woff2?$/.test(file) ? false : undefined),
     },
     resolve: {
       mainFields: ['module'],

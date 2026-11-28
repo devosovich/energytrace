@@ -1,0 +1,53 @@
+<section class="et-dark" id="engineer" aria-labelledby="engineer-title">
+  <div class="et-container inner">
+    <div class="text">
+      <span class="et-label">06 Інженер замість калькулятора</span>
+      <h2 class="et-h2" id="engineer-title">Три поля. Один дзвінок. <span class="et-signal">Розрахунок за 1 день.</span></h2>
+      <div class="person">
+        <div class="avatar">[фото]</div>
+        <div class="person-text"><strong>[Ім’я], головний інженер</strong><span>Передзвонить особисто й попросить погодинні дані лічильника</span></div>
+      </div>
+    </div>
+
+    <!-- method="dialog" outside a dialog never navigates, so a submit before hydration cannot put the fields into the URL. -->
+    <form class="form" method="dialog" novalidate aria-labelledby="engineer-title" (submit)="submit($event)">
+      @if (done()) {
+        <div class="success" role="status" tabindex="-1">
+          <span class="success-mark" aria-hidden="true">✓</span>
+          <strong>Дякуємо, {{ name().trim() }}!</strong>
+          <p>Дані заповнено правильно.</p>
+        </div>
+      } @else {
+        <label for="lead-name">Ім’я</label>
+        <input id="lead-name" type="text" name="name" autocomplete="name" required
+          [value]="name()" (input)="name.set(value($event))"
+          [attr.aria-invalid]="errors().name ? true : null"
+          [attr.aria-describedby]="errors().name ? 'lead-name-error' : null" />
+        @if (errors().name) {
+          <span class="error" id="lead-name-error">{{ errors().name }}</span>
+        }
+
+        <label for="lead-phone">Телефон</label>
+        <input id="lead-phone" type="tel" name="phone" autocomplete="tel" placeholder="+380" required
+          [value]="phone()" (input)="phone.set(value($event))"
+          [attr.aria-invalid]="errors().phone ? true : null"
+          [attr.aria-describedby]="errors().phone ? 'lead-phone-error' : null" />
+        @if (errors().phone) {
+          <span class="error" id="lead-phone-error">{{ errors().phone }}</span>
+        }
+
+        <label for="lead-object">Компанія та об’єкт</label>
+        <input id="lead-object" type="text" name="object" autocomplete="organization" placeholder="ТОВ «…», холодильний склад" required
+          [value]="object()" (input)="object.set(value($event))"
+          [attr.aria-invalid]="errors().object ? true : null"
+          [attr.aria-describedby]="errors().object ? 'lead-object-error' : null" />
+        @if (errors().object) {
+          <span class="error" id="lead-object-error">{{ errors().object }}</span>
+        }
+
+        <button type="submit" class="et-btn submit">Отримати дзвінок інженера</button>
+      }
+      <p class="fallback">Або напишіть: <a [href]="config.telegramUrl" target="_blank" rel="noopener">Telegram</a>, <a [href]="emailLink">{{ config.contactEmail }}</a>. Дані — лише для розрахунку.</p>
+    </form>
+  </div>
+</section>
