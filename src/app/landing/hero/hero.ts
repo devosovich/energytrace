@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { EnergyFlow } from './energy-flow/energy-flow';
+
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink],
+  imports: [EnergyFlow, RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
-  host: { class: 'et-dark et-blueprint' },
+  host: { class: 'et-dark' },
 })
-export class Hero {
-  /** The background pulse is one path drawn several times: a still guide, then the moving light. */
-  protected readonly pulseLayers = ['guide', 'tail', 'body', 'head'];
-}
+export class Hero {}

@@ -62,6 +62,13 @@
   border-radius: 12px;
 }
 
+/* Just above the tablet breakpoint the number would push the button onto a second row. */
+@media (min-width: 1025px) and (max-width: 1160px) {
+  .phone {
+    display: none;
+  }
+}
+
 /* Tablet and phone: the section links get their own full-width row under logo and actions. */
 @media (max-width: 1024px) {
   .header {

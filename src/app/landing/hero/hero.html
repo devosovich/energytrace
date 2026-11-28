@@ -1,16 +1,9 @@
-<!-- Decorative: the logo's pulse running across the control-room grid. -->
-<div class="pulse-bg" aria-hidden="true">
-  <div class="glow"></div>
-  <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" focusable="false">
-    @for (layer of pulseLayers; track layer) {
-      <path [attr.class]="'trace trace--' + layer" pathLength="1000" d="M0 140H250L274 112L298 140H318L346 40L382 214L410 100L428 140H760L784 118L808 140H942L970 24L1008 226L1038 90L1058 140H1440"></path>
-    }
-  </svg>
-</div>
+<!-- Decorative: energy flowing around the live monitor. First in the DOM, so it paints underneath. -->
+<app-energy-flow [intro]="introColumn" [monitor]="monitorCard" [floor]="statsStrip" />
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="top">
-    <div class="intro">
+    <div class="intro" #introColumn>
       <span class="badge"><span class="dot" aria-hidden="true"></span>СЕС + УЗЕ ДЛЯ ВИРОБНИЦТВ, ВІД 100&nbsp;кВт</span>
       <h1 id="hero-title">Сонце вдень. Накопичувач уночі. <span class="et-signal">Виробництво — без зупинок.</span></h1>
       <p class="lead">Будуємо сонячні станції та системи накопичення енергії для агро, переробки й промисловості — і показуємо кожен кіловат у живому моніторингу. Від аудиту до сервісу, з одним відповідальним інженером.</p>
@@ -23,7 +16,7 @@
       <span class="note et-mono">Розрахунок — за 1 робочий день, без калькуляторів «від 0 ₴»</span>
     </div>
 
-    <div class="monitor">
+    <div class="monitor" #monitorCard>
       <div class="monitor-head">
         <span class="site et-mono">Холодильний склад, [Регіон], приклад</span>
         <span class="live et-mono"><span class="dot" aria-hidden="true"></span>LIVE 14:32</span>
@@ -50,7 +43,7 @@
     </div>
   </div>
 
-  <ul class="stats">
+  <ul class="stats" #statsStrip>
     <li><span class="stat-value">[N] МВт</span><span class="stat-name">потужності введено</span></li>
     <li><span class="stat-value">[N] МВт·год</span><span class="stat-name">ємність збудованих УЗЕ</span></li>
     <li><span class="stat-value">[N]</span><span class="stat-name">об’єктів під моніторингом 24/7</span></li>
