@@ -95,14 +95,7 @@ h1 {
 
 .monitor-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.site {
-  color: var(--et-on-dark-muted);
+  justify-content: flex-end;
 }
 
 .live {
@@ -162,15 +155,6 @@ h1 {
   fill: var(--et-on-dark-muted);
   font-family: var(--et-font-mono);
   font-size: 10px;
-}
-
-.status {
-  padding: 14px 16px;
-  border: 1px solid rgba(200, 240, 60, 0.25);
-  border-radius: 14px;
-  color: var(--et-paper);
-  font-size: 14px;
-  font-weight: 700;
 }
 
 /* The padding sits outside the top rule, so the rule lines up with the content above. */
