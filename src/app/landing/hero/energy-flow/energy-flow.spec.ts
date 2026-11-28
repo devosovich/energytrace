@@ -36,6 +36,18 @@ describe('layoutScene', () => {
     expect(scene.load.at(0).y).toBeCloseTo(monitor.bottom);
   });
 
+  it('puts the grid label on the grid bundle, clear of the monitor and the screen edge', () => {
+    for (const width of [1348, 1425, 1990]) {
+      const scene = layoutScene(width, intro, monitor, 816);
+      const { x, y } = scene.labels.grid;
+      const onRoute = scene.grid.at(0.5);
+
+      expect([x, y]).toEqual([onRoute.x, onRoute.y]);
+      expect(x - 38).toBeGreaterThan(monitor.right);
+      expect(x + 38).toBeLessThan(width);
+    }
+  });
+
   it('switches to the stacked layout when the monitor sits under the text', () => {
     const below = { left: 20, top: 816, right: 355, bottom: 1300 };
 

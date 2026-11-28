@@ -150,7 +150,8 @@ export function layoutScene(width: number, intro: Box, monitor: Box, floor: numb
     stacked,
     labels: {
       solar: solar.at(0.46),
-      grid: p(Math.min(width - 52, monitor.right + 82), monitor.top - 64),
+      // On its bundle, like the other nodes. A margin too narrow for that puts it above the monitor.
+      grid: width - monitor.right >= 120 ? grid.at(0.5) : p(width - 44, monitor.top - 44),
       storage: p(storageX, storageY),
       load: load.at(0.46),
     },

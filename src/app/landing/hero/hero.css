@@ -51,26 +51,6 @@ app-energy-flow {
   background: var(--et-impulse);
 }
 
-.live .dot {
-  animation: live-pulse 2s ease-out infinite;
-}
-
-@keyframes live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(200, 240, 60, 0.5);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 7px rgba(200, 240, 60, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .live .dot {
-    animation: none;
-  }
-}
-
 h1 {
   margin: 0;
   color: var(--et-paper);
@@ -106,11 +86,11 @@ h1 {
   /* When the columns stack, a full-width card would blow the chart up. */
   max-width: 620px;
   min-width: 0;
+  container-type: inline-size;
   padding: 24px;
   border: 1px solid var(--et-on-dark-line);
-  border-radius: 24px;
-  background: rgba(18, 41, 51, 0.72);
-  backdrop-filter: blur(6px);
+  border-radius: 22px;
+  background: rgba(18, 41, 51, 0.82);
 }
 
 .monitor-head {
@@ -126,9 +106,6 @@ h1 {
 }
 
 .live {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   padding: 5px 10px;
   border-radius: 8px;
   background: var(--et-night);
@@ -155,14 +132,16 @@ h1 {
   font-size: 12px;
 }
 
+/* The design's 23px, scaled down with the card so that "0 відкл." stays on one line. */
 .tile-value {
   font-family: var(--et-font-mono);
-  font-size: 23px;
+  font-size: min(23px, 3.9cqi);
+  white-space: nowrap;
 }
 
+/* Units look like their value; only phones shrink them to fit the narrow tiles. */
 .tile-value small {
-  color: var(--et-on-dark-muted);
-  font-size: 14px;
+  font-size: inherit;
 }
 
 .sun {
@@ -176,7 +155,7 @@ h1 {
 .chart {
   display: block;
   width: 100%;
-  height: auto;
+  height: 190px;
 }
 
 .chart text {
@@ -185,22 +164,10 @@ h1 {
   font-size: 10px;
 }
 
-.chart .outage-label {
-  fill: var(--et-outage);
-}
-
 .status {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
   padding: 14px 16px;
   border: 1px solid rgba(200, 240, 60, 0.25);
   border-radius: 14px;
-  background: rgba(200, 240, 60, 0.08);
-}
-
-.status-text {
   color: var(--et-paper);
   font-size: 14px;
   font-weight: 700;
@@ -274,13 +241,13 @@ h1 {
     font-size: 11px;
   }
 
+  .chart {
+    height: auto;
+  }
+
   /* The SVG scales down with the card, so its labels need a larger size to stay readable. */
   .chart text {
     font-size: 14px;
-  }
-
-  .chart .outage-label {
-    font-size: 12px;
   }
 
   .stats {
