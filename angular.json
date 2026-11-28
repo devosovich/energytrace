@@ -33,7 +33,7 @@
           "defaultConfiguration": "development",
           "options": {
             "buildTarget": "energytrace:build",
-            "port": 5173
+            "port": 5174
           },
           "configurations": {
             "development": {

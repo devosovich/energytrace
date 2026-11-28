@@ -6,7 +6,7 @@ Static site built with [AnalogJS](https://analogjs.org) (Angular 22 + Vite), pre
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/energytrace/
+npm run dev      # http://localhost:5174/energytrace/
 npm test
 npm run build    # output: dist/analog/public
 npm run preview

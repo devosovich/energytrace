@@ -4,8 +4,8 @@
     {
       "name": "energytrace-dev",
       "runtimeExecutable": "/bin/sh",
-      "runtimeArgs": ["-c", "PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH npm run dev -- --port 5173 --strictPort"],
-      "port": 5173
+      "runtimeArgs": ["-c", "PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH npm run dev -- --port 5174 --strictPort"],
+      "port": 5174
     },
     {
       "name": "energytrace-preview",
