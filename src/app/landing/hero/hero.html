@@ -1,3 +1,13 @@
+<!-- Decorative: the logo's pulse running across the control-room grid. -->
+<div class="pulse-bg" aria-hidden="true">
+  <div class="glow"></div>
+  <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" focusable="false">
+    @for (layer of pulseLayers; track layer) {
+      <path [attr.class]="'trace trace--' + layer" pathLength="1000" d="M0 140H250L274 112L298 140H318L346 40L382 214L410 100L428 140H760L784 118L808 140H942L970 24L1008 226L1038 90L1058 140H1440"></path>
+    }
+  </svg>
+</div>
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="top">
     <div class="intro">

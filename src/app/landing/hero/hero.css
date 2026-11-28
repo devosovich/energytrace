@@ -1,5 +1,123 @@
 :host {
+  position: relative;
   display: block;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/*
+ * Animated background. It sits above the grid and below the content, and stays faint enough for the
+ * text over it to keep its contrast. One beat (--beat) is one pass of the light across the screen.
+ */
+.pulse-bg {
+  --beat: 6s;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pulse-bg svg {
+  position: absolute;
+  top: clamp(180px, 30%, 420px);
+  left: 0;
+  width: 100%;
+  height: 340px;
+}
+
+/* A shorter strip scales the drawing down, so a phone shows more of the wave than one small beat. */
+@media (max-width: 640px) {
+  .pulse-bg svg {
+    height: 170px;
+  }
+}
+
+.trace {
+  fill: none;
+  stroke: var(--et-impulse);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace--guide {
+  stroke-width: 1.5;
+  opacity: 0.09;
+}
+
+/*
+ * Three dashes of different length share one leading edge, which reads as a fading comet tail.
+ * With pathLength = 1000, a dash of length L has its front at (L - offset), so every layer runs
+ * from offset L to L - 1400: the front goes 0 → 1400, leaving a short rest between beats.
+ */
+.trace--tail,
+.trace--body,
+.trace--head {
+  stroke-dasharray: var(--length) 3000px;
+  stroke-dashoffset: var(--length);
+  animation: trace-run var(--beat) linear infinite;
+}
+
+.trace--tail {
+  --length: 340px;
+  stroke-width: 2;
+  opacity: 0.16;
+}
+
+.trace--body {
+  --length: 150px;
+  stroke-width: 2.5;
+  opacity: 0.28;
+}
+
+.trace--head {
+  --length: 24px;
+  stroke-width: 4;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 8px var(--et-impulse));
+}
+
+@keyframes trace-run {
+  to {
+    stroke-dashoffset: calc(var(--length) - 1400px);
+  }
+}
+
+/* A soft glow that beats twice per pass, as the light crosses each of the two spikes. */
+.glow {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: min(900px, 120%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(200, 240, 60, 0.13), rgba(200, 240, 60, 0));
+  opacity: 0.45;
+  animation: glow-beat calc(var(--beat) / 2) ease-out infinite;
+}
+
+@keyframes glow-beat {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.45;
+  }
+  18% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: keep the still line and glow only. */
+@media (prefers-reduced-motion: reduce) {
+  .trace--tail,
+  .trace--body,
+  .trace--head {
+    display: none;
+  }
+
+  .glow {
+    animation: none;
+  }
 }
 
 .top {
