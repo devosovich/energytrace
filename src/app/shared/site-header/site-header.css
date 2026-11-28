@@ -1,5 +1,16 @@
+/* Stays pinned to the top of the viewport: a solid, darker bar that stands apart from the hero. */
 :host {
   display: block;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid rgba(230, 236, 232, 0.14);
+  box-shadow: 0 10px 28px rgba(2, 10, 14, 0.35);
+}
+
+/* Beats the surface colour from .et-dark. */
+:host.et-dark {
+  background: var(--et-footer);
 }
 
 .header {
@@ -10,8 +21,7 @@
   gap: 16px 32px;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 18px var(--et-gutter);
-  border-bottom: 1px solid rgba(230, 236, 232, 0.1);
+  padding: 14px var(--et-gutter);
 }
 
 .home {
@@ -54,6 +64,11 @@
 
 /* Tablet and phone: the section links get their own full-width row under logo and actions. */
 @media (max-width: 1024px) {
+  .header {
+    row-gap: 6px;
+    padding-block: 10px;
+  }
+
   .nav {
     order: 1;
     width: 100%;
@@ -68,9 +83,11 @@
 
 /* Phones: logo and phone number, then the links. The hero button right below replaces the header one. */
 @media (max-width: 640px) {
+  /* The bar stays on screen, so it is kept as short as two rows of 44px and 32px allow. */
   .header {
     column-gap: 12px;
-    padding-block: 12px;
+    row-gap: 2px;
+    padding-block: 6px;
   }
 
   .cta {

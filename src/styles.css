@@ -56,6 +56,20 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps focused and natively scrolled-to elements clear of the sticky header. */
+  scroll-padding-top: 80px;
+}
+
+@media (max-width: 1024px) {
+  html {
+    scroll-padding-top: 108px;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 96px;
+  }
 }
 
 body {
