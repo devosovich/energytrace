@@ -28,29 +28,6 @@ app-energy-flow {
   gap: 26px;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 10px;
-  padding: 7px 14px;
-  border: 1px solid rgba(200, 240, 60, 0.3);
-  border-radius: 10px;
-  background: rgba(200, 240, 60, 0.1);
-  color: var(--et-impulse);
-  font-family: var(--et-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-}
-
-.dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--et-impulse);
-}
-
 h1 {
   margin: 0;
   color: var(--et-paper);
@@ -95,7 +72,17 @@ h1 {
 
 .monitor-head {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.monitor-title {
+  margin: 0;
+  color: var(--et-paper);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .live {
@@ -145,16 +132,48 @@ h1 {
   color: var(--et-outage);
 }
 
-.chart {
-  display: block;
-  width: 100%;
-  height: 190px;
+/* The card and its readings lift on hover; the chart animates itself (see monitor-chart). */
+.monitor {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.chart text {
-  fill: var(--et-on-dark-muted);
-  font-family: var(--et-font-mono);
-  font-size: 10px;
+.tile {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.monitor:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 240, 60, 0.35);
+  box-shadow: 0 22px 50px rgba(2, 10, 14, 0.5);
+}
+
+/* The three readings lift one after another. */
+.monitor:hover .tile {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(2, 10, 14, 0.35);
+}
+
+.monitor:hover .tile:nth-child(2) {
+  transition-delay: 0.07s;
+}
+
+.monitor:hover .tile:nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor,
+  .tile,
+  .monitor:hover,
+  .monitor:hover .tile {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* The padding sits outside the top rule, so the rule lines up with the content above. */
@@ -198,13 +217,64 @@ h1 {
 }
 
 @media (max-width: 640px) {
-  .intro .buttons .et-btn {
-    width: 100%;
+  /*
+   * The first screen of a phone shows the headline, both buttons and the live monitor, so the
+   * description and the note move below the monitor. `display: contents` lets the text column's
+   * children be ordered around it; nothing focusable changes places.
+   */
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 16px 36px;
   }
 
+  .intro {
+    display: contents;
+  }
+
+  h1 {
+    order: 1;
+    font-size: clamp(27px, 8vw, 36px);
+  }
+
+  .buttons {
+    order: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .buttons .et-btn {
+    min-height: 52px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  /* No room for the arrow beside a two-line label. */
+  .buttons svg {
+    display: none;
+  }
+
+  /* The margins around the monitor are where the background flow plugs into it. */
   .monitor {
-    padding: 16px;
+    order: 4;
+    gap: 10px;
+    margin-top: 52px;
+    padding: 12px;
     border-radius: 20px;
+  }
+
+  .lead {
+    order: 5;
+    margin-top: 96px;
+    font-size: 17px;
+  }
+
+  .note {
+    order: 6;
+    margin-top: 16px;
   }
 
   .tiles {
@@ -213,7 +283,7 @@ h1 {
 
   .tile {
     justify-content: space-between;
-    padding: 12px 10px;
+    padding: 8px 10px;
     border-radius: 12px;
   }
 
@@ -223,15 +293,6 @@ h1 {
 
   .tile-value small {
     font-size: 11px;
-  }
-
-  .chart {
-    height: auto;
-  }
-
-  /* The SVG scales down with the card, so its labels need a larger size to stay readable. */
-  .chart text {
-    font-size: 14px;
   }
 
   .stats {
@@ -245,5 +306,19 @@ h1 {
 
   .stat-value {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tile {
+    padding-inline: 7px;
+  }
+
+  .tile-value {
+    font-size: 15px;
+  }
+
+  .tile-value small {
+    font-size: 9px;
   }
 }

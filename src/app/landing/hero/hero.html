@@ -1,11 +1,10 @@
 <!-- Decorative: energy flowing around the live monitor. First in the DOM, so it paints underneath. -->
-<app-energy-flow [intro]="introColumn" [monitor]="monitorCard" [floor]="statsStrip" />
+<app-energy-flow [headline]="headline" [monitor]="monitorCard" [floor]="statsStrip" />
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="top">
-    <div class="intro" #introColumn>
-      <span class="badge"><span class="dot" aria-hidden="true"></span>СЕС + УЗЕ ДЛЯ ВИРОБНИЦТВ, ВІД 100&nbsp;кВт</span>
-      <h1 id="hero-title">Сонце вдень. Накопичувач уночі. <span class="et-signal">Виробництво — без зупинок.</span></h1>
+    <div class="intro">
+      <h1 id="hero-title" #headline>Сонце вдень. Накопичувач уночі. <span class="et-signal">Виробництво — без зупинок.</span></h1>
       <p class="lead">Будуємо сонячні станції та системи накопичення енергії для агро, переробки й промисловості — і показуємо кожен кіловат у живому моніторингу. Від аудиту до сервісу, з одним відповідальним інженером.</p>
       <div class="buttons">
         <a class="et-btn et-btn--lime et-btn--lg" routerLink="/" fragment="engineer">Поговорити з інженером
@@ -18,6 +17,7 @@
 
     <div class="monitor" #monitorCard>
       <div class="monitor-head">
+        <p class="monitor-title">Моніторинг об’єкта</p>
         <span class="live et-mono">LIVE 14:32</span>
       </div>
       <div class="tiles">
@@ -25,13 +25,7 @@
         <div class="tile"><span class="tile-name">УЗЕ, заряд</span><span class="tile-value et-signal">86<small> %</small></span></div>
         <div class="tile"><span class="tile-name">Мережа</span><span class="tile-value outage">0<small> відкл.</small></span></div>
       </div>
-      <svg class="chart" viewBox="0 0 460 170" role="img" aria-label="Графік доби: сонце, накопичувач, мережа">
-        <g stroke="rgba(230,236,232,.07)"><line x1="0" y1="40" x2="460" y2="40"></line><line x1="0" y1="85" x2="460" y2="85"></line><line x1="0" y1="130" x2="460" y2="130"></line></g>
-        <path d="M70 148 C 120 146, 150 90, 200 44 S 280 26, 320 92 S 370 146, 400 148" fill="none" stroke="#FFB020" stroke-width="3"></path>
-        <path d="M0 110 H70 L110 110 L150 60 L240 30 L280 30 L330 60 L400 100 L460 120" fill="none" stroke="#C8F03C" stroke-width="3"></path>
-        <path d="M0 70 C 40 72, 60 90, 90 115 S 200 140, 250 140" fill="none" stroke="#4CC3F0" stroke-width="2" stroke-dasharray="5 6"></path>
-        <g class="axis"><text x="0" y="166">00:00</text><text x="220" y="166">12:00</text><text x="460" y="166" text-anchor="end">24:00</text></g>
-      </svg>
+      <app-monitor-chart [card]="monitorCard" />
     </div>
   </div>
 

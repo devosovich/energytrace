@@ -32,8 +32,8 @@ const STILL_SECONDS = 6;
   host: { 'aria-hidden': 'true' },
 })
 export class EnergyFlow {
-  /** The text column, the monitor card and the stats strip that the routes are laid out around. */
-  readonly intro = input.required<HTMLElement>();
+  /** The headline, the monitor card and the stats strip that the routes are laid out around. */
+  readonly headline = input.required<HTMLElement>();
   readonly monitor = input.required<HTMLElement>();
   readonly floor = input.required<HTMLElement>();
 
@@ -100,14 +100,14 @@ export class EnergyFlow {
       canvas.height = Math.round(size.height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const scene: Scene = layoutScene(size.width, box(this.intro()), box(this.monitor()), box(this.floor()).top);
+      const scene: Scene = layoutScene(size.width, box(this.headline()), box(this.monitor()), box(this.floor()).top);
       if (painter) painter.setScene(scene);
       else painter = new FlowPainter(context, scene);
       refresh();
     };
 
     const resize = new ResizeObserver(measure);
-    for (const element of [host, this.intro(), this.monitor(), this.floor()]) resize.observe(element);
+    for (const element of [host, this.headline(), this.monitor(), this.floor()]) resize.observe(element);
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       refresh();

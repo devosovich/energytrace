@@ -91,22 +91,24 @@ const p = (x: number, y: number): Point => ({ x, y });
  * Lays the routes out around the real page elements: the live monitor is the hub that every route
  * plugs into, and the routes run through the free space around the text and above the stats strip.
  */
-export function layoutScene(width: number, intro: Box, monitor: Box, floor: number): Scene {
-  const stacked = monitor.top >= intro.bottom;
+export function layoutScene(width: number, headline: Box, monitor: Box, floor: number): Scene {
+  // Side by side, the monitor starts to the right of the text; stacked, it spans the same column.
+  const stacked = monitor.left < headline.right;
   const w = monitor.right - monitor.left;
   const h = monitor.bottom - monitor.top;
   const across = (fraction: number) => monitor.left + w * fraction;
   const down = (fraction: number) => monitor.top + h * fraction;
-  const floorY = floor - 38;
 
   if (stacked) {
+    // Stacked, the lower routes run just under the monitor: on a phone text follows it there.
+    const lane = monitor.bottom + 56;
     const port = across(0.28);
     const gridPort = across(0.74);
     const storageX = across(0.82);
-    const solar = new Route([[p(-40, monitor.top - 74), p(width * 0.1, monitor.top - 20), p(port, monitor.top - 66), p(port, monitor.top)]]);
-    const grid = new Route([[p(width + 40, monitor.top - 74), p(width * 0.9, monitor.top - 20), p(gridPort, monitor.top - 66), p(gridPort, monitor.top)]]);
-    const storage = new Route([[p(across(0.64), monitor.bottom), p(across(0.64), floorY), p(across(0.7), floorY), p(storageX, floorY)]]);
-    const load = new Route([[p(port, monitor.bottom), p(port, floorY + 8), p(width * 0.14, floorY), p(-40, floorY)]]);
+    const solar = new Route([[p(-40, monitor.top - 48), p(width * 0.1, monitor.top - 8), p(port, monitor.top - 46), p(port, monitor.top)]]);
+    const grid = new Route([[p(width + 40, monitor.top - 48), p(width * 0.9, monitor.top - 8), p(gridPort, monitor.top - 46), p(gridPort, monitor.top)]]);
+    const storage = new Route([[p(across(0.64), monitor.bottom), p(across(0.64), lane), p(across(0.7), lane), p(storageX, lane)]]);
+    const load = new Route([[p(port, monitor.bottom), p(port, lane + 8), p(width * 0.14, lane), p(-40, lane)]]);
     return {
       solar,
       grid,
@@ -116,13 +118,14 @@ export function layoutScene(width: number, intro: Box, monitor: Box, floor: numb
       labels: {
         solar: p(port - 40, monitor.top - 24),
         grid: p(gridPort + 4, monitor.top - 24),
-        storage: p(storageX, floorY),
-        load: p(Math.max(66, port - 70), floorY),
+        storage: p(storageX, lane),
+        load: p(Math.max(66, port - 70), lane),
       },
     };
   }
 
-  const band = intro.top;
+  const floorY = floor - 38;
+  const band = headline.top;
   const solarPort = across(0.3);
   const solar = new Route([
     [p(-40, band * 0.62), p(width * 0.16, band * 0.02), p(width * 0.34, band * 0.86), p(width * 0.48, band * 0.52)],

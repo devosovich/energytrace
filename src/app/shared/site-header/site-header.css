@@ -114,3 +114,15 @@
     font-size: 13px;
   }
 }
+
+/* The narrowest phones: the number would take a third row, and the footer has it too. */
+@media (max-width: 360px) {
+  .phone {
+    display: none;
+  }
+
+  .nav {
+    gap: 4px 8px;
+    font-size: 12px;
+  }
+}
