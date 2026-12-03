@@ -1,41 +1,46 @@
 <section class="finance" id="finance" aria-labelledby="finance-title">
   <div class="et-container inner">
-    <div class="text">
-      <span class="et-label">04 Фінансування</span>
-      <h2 class="et-h2" id="finance-title">Три моделі. <span class="et-marker">Поруч, чесно.</span></h2>
-      <p class="intro">Порівнюємо на вашій фінмоделі і рекомендуємо ту, що не заморожує обігові кошти.</p>
-      <div class="tabs" role="tablist" aria-label="Моделі фінансування" aria-orientation="vertical">
-        @for (model of models; track model.id; let i = $index) {
-          <button
-            #tab
-            type="button"
-            role="tab"
-            class="tab"
-            [id]="'finance-tab-' + model.id"
-            [attr.aria-selected]="selected() === i"
-            aria-controls="finance-panel"
-            [attr.tabindex]="selected() === i ? 0 : -1"
-            (click)="select(i)"
-            (keydown)="onKeydown($event)"
-          >
-            <span>{{ model.name }}</span>
-            <span class="tag">{{ model.tag }}</span>
-          </button>
-        }
+    <div class="top">
+      <div class="text">
+        <span class="et-label">Фінансування</span>
+        <h2 class="et-h2" id="finance-title">Не хочете заморожувати <span class="et-marker">обіговий капітал?</span></h2>
+        <p class="intro">Сонячна станція не мусить означати великі разові витрати. Знайдемо фінансове рішення під ваш проєкт і проведемо його до запуску.</p>
+        <a class="et-btn et-btn--ink et-btn--lg cta" routerLink="/" fragment="engineer">Консультація з фінансування<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="how et-dark">
+        <span class="how-title">Як це працює</span>
+        <ol>
+          <li class="first">
+            <span class="n">1</span>
+            <div><strong>Консультація</strong><span>Розбираємо ваші потреби й можливості.</span></div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div><strong>Підбір рішення</strong><span>Обираємо модель фінансування під проєкт.</span></div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div><strong>Реалізація</strong><span>Будуємо й запускаємо станцію.</span></div>
+          </li>
+        </ol>
       </div>
     </div>
-    <div class="panel et-dark" role="tabpanel" id="finance-panel" [attr.aria-labelledby]="'finance-tab-' + current().id" tabindex="0">
-      <span class="et-mono et-signal">{{ current().tag }}</span>
-      <h3>{{ current().name }}</h3>
-      <dl>
-        @for (row of current().rows; track row.key) {
-          <div class="row">
-            <dt>{{ row.key }}</dt>
-            <dd>{{ row.value }}</dd>
-          </div>
-        }
-      </dl>
-      <a class="et-btn et-btn--lime et-btn--sm calc" routerLink="/" fragment="engineer">Порахувати цю модель</a>
+    <div class="benefits">
+      <article>
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"></rect><path d="M2 10h20M16 15h2"></path><path d="M6 6l2-3h8l2 3"></path></svg></span>
+        <h3>Фінансування під проєкт</h3>
+        <p>Допомагаємо знайти доступне рішення саме під вашу станцію.</p>
+      </article>
+      <article>
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+        <h3>Повний супровід</h3>
+        <p>Координуємо все: від документів до запуску станції.</p>
+      </article>
+      <article>
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></span>
+        <h3>Один підрядник</h3>
+        <p>Одна команда відповідає за результат на кожному етапі.</p>
+      </article>
     </div>
   </div>
 </section>

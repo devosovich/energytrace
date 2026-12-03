@@ -20,8 +20,8 @@ One Ukrainian page: `src/app/landing` (one component per section), shared header
 
 Before going live:
 
-- **The callback form sends nothing.** It only validates the fields and shows a thank-you message; wire it up at the `TODO(endpoint)` in `src/app/landing/engineer/engineer.ts`.
-- Replace the `[…]` placeholders (figures, cases, photos, engineer, phones, office) and the Telegram, WhatsApp and LinkedIn links. Phones and links are in `src/app/site-config.ts`.
+- **Lead form → BerryTrace CRM.** The form posts from the browser to the CRM's `POST /api/v1/leads/energytrace`, which files the request in the CRM's separate EnergyTrace list. Set the repository variable `LEADS_URL` (build env `VITE_LEADS_URL`) to that URL, and add this site's origin to `LEADS_ALLOWED_ORIGINS` on the CRM. Without it the form shows a send error.
+- Replace the `[…]` placeholders (figures, phones, durations) and the Telegram and WhatsApp links. Phones and links are in `src/app/site-config.ts`.
 - Set `VITE_SITE_URL` (repository variable `SITE_URL`) if the domain is not `https://energytrace.com.ua`.
 - The privacy, terms and cookie links in the footer lead nowhere yet.
 

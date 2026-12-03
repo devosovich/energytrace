@@ -2,6 +2,7 @@
  * Fonts are self-hosted (bundled by Vite) instead of loaded from Google Fonts.
  * Only the weights the site uses are imported; unicode-range keeps unused subsets from downloading.
  */
+@import '@fontsource/geologica/500.css';
 @import '@fontsource/geologica/600.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/600.css';
@@ -10,8 +11,6 @@
 @import '@fontsource/tektur/500.css';
 @import '@fontsource/tektur/600.css';
 @import '@fontsource/tektur/700.css';
-@import '@fontsource/martian-mono/400.css';
-@import '@fontsource/martian-mono/500.css';
 
 /* Brand tokens of the "Пульс" identity. */
 :root {
@@ -38,7 +37,6 @@
   --et-font-head: 'Geologica', system-ui, sans-serif;
   --et-font-body: 'Inter', system-ui, sans-serif;
   --et-font-label: 'Tektur', system-ui, sans-serif;
-  --et-font-mono: 'Martian Mono', ui-monospace, monospace;
 
   /* Layout. Breakpoints used across sections: 1024px (tablet), 640px (phone). */
   --et-gutter: clamp(20px, 5vw, 80px);
@@ -115,7 +113,7 @@ button {
   padding: var(--et-section-space) var(--et-gutter);
 }
 
-/* Section label chip. Border and tint follow the text colour. */
+/* Section label chip, no numbering. Light sections: lime fill, ink text and dot. */
 .et-label {
   display: inline-flex;
   align-items: center;
@@ -123,10 +121,10 @@ button {
   gap: 8px;
   width: fit-content;
   padding: 6px 12px;
-  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border: 1px solid var(--et-impulse);
   border-radius: 8px;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  color: var(--et-muted);
+  background: var(--et-impulse);
+  color: var(--et-night);
   font-family: var(--et-font-label);
   font-size: 11px;
   font-weight: 600;
@@ -135,8 +133,20 @@ button {
   text-transform: uppercase;
 }
 
+.et-label::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Dark sections: lime text on a lime-tinted fill and border, lime dot. */
 .et-dark .et-label {
-  color: var(--et-on-dark-muted);
+  border-color: color-mix(in srgb, var(--et-impulse) 35%, transparent);
+  background: color-mix(in srgb, var(--et-impulse) 10%, transparent);
+  color: var(--et-impulse);
 }
 
 /* Section heading. */
@@ -167,9 +177,19 @@ button {
   color: var(--et-impulse);
 }
 
-.et-mono {
-  font-family: var(--et-font-mono);
+/* Small meta labels: chips, durations, axis and plate text. */
+.et-meta {
+  font-family: var(--et-font-label);
   font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Figures from 15px up. */
+.et-num {
+  font-family: var(--et-font-head);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 /* Buttons: 14px radius, lime with ink text, or ink with paper text. */

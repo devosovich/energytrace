@@ -1,0 +1,13 @@
+@if (visible()) {
+  <section class="banner" aria-label="Cookies">
+    <div class="text">
+      <strong><span class="dot" aria-hidden="true"></span>Cookies</strong>
+      <p>Необхідні cookies потрібні, щоб сайт працював. Аналітику вмикаємо лише з вашої згоди.</p>
+    </div>
+    <div class="buttons">
+      <button type="button" class="btn" (click)="consent.acceptAll()">Прийняти всі</button>
+      <button type="button" class="btn" (click)="consent.essentialOnly()">Лише необхідні</button>
+      <button type="button" class="btn" (click)="consent.openSettings()">Налаштувати</button>
+    </div>
+  </section>
+}

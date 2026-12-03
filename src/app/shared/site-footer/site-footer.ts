@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { SITE_CONFIG } from '../../site-config';
+import { CookieConsent } from '../cookie-consent/consent';
 import { Logo } from '../logo/logo';
 
 @Component({
@@ -12,5 +13,6 @@ import { Logo } from '../logo/logo';
 })
 export class SiteFooter {
   protected readonly config = SITE_CONFIG;
+  protected readonly consent = inject(CookieConsent);
   protected readonly emailLink = `mailto:${SITE_CONFIG.contactEmail}`;
 }

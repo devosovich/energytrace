@@ -33,7 +33,9 @@ li:last-child {
 
 .letter {
   color: var(--et-impulse);
-  font-family: var(--et-font-mono);
+  font-family: var(--et-font-head);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 li div {
@@ -107,8 +109,10 @@ li div span {
 
 .chart text {
   fill: var(--et-on-dark-muted);
-  font-family: var(--et-font-mono);
+  font-family: var(--et-font-label);
   font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .footnote {

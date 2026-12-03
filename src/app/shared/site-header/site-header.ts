@@ -17,7 +17,7 @@ export class SiteHeader {
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    // The header is sticky, so stop anchor jumps (#cases, #finance, …) just below it.
+    // The header is sticky, so stop anchor jumps (#finance, #process, …) just below it.
     inject(ViewportScroller).setOffset(() => [0, host.offsetHeight]);
   }
 }

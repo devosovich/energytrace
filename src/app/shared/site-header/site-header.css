@@ -54,8 +54,10 @@
 
 .phone {
   color: var(--et-on-dark);
-  font-family: var(--et-font-mono);
+  font-family: var(--et-font-label);
   font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .cta {

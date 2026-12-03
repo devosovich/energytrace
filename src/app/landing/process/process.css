@@ -1,7 +1,7 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 56px;
 }
 
 .title {
@@ -11,77 +11,63 @@
   max-width: 760px;
 }
 
+h2.et-h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.1;
+}
+
 ol {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 40px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 li {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 28px 20px 0 0;
-  border-top: 3px solid var(--et-night);
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(230, 236, 232, 0.16);
 }
 
-li:last-child {
-  border-top-style: dashed;
+li.first {
+  border-top-color: var(--et-impulse);
 }
 
-.dot {
-  position: absolute;
-  top: -9px;
-  left: 0;
-  width: 15px;
-  height: 15px;
-  border: 3px solid var(--et-night);
-  border-radius: 50%;
-  background: var(--et-paper);
+.num {
+  color: var(--et-on-dark-muted);
+  font-family: var(--et-font-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
-li:first-child .dot {
-  background: var(--et-impulse);
+.first .num {
+  color: var(--et-impulse);
 }
 
-li:last-child .dot {
-  background: var(--et-night);
-}
-
-.day {
-  color: var(--et-muted);
-  font-family: var(--et-font-mono);
-  font-size: 11px;
-}
-
-strong {
-  color: var(--et-night);
-  font-size: 17px;
+li strong {
+  color: var(--et-paper);
+  font-family: var(--et-font-head);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
   overflow-wrap: break-word;
 }
 
-/* Narrower than six readable columns: the timeline turns vertical. */
-@media (max-width: 1100px) {
+.desc {
+  color: var(--et-on-dark-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Phone: the steps stack, so "Фінансування" at 22px is not squeezed into half a screen. */
+@media (max-width: 640px) {
   ol {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  li {
-    padding: 0 0 28px 32px;
-    border-top: 0;
-    border-left: 3px solid var(--et-night);
-  }
-
-  li:last-child {
-    padding-bottom: 0;
-    border-left-style: dashed;
-  }
-
-  .dot {
-    top: 0;
-    left: -9px;
+    gap: 32px;
   }
 }

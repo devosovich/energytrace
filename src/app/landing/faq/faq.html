@@ -1,0 +1,17 @@
+<section class="et-light" id="faq" aria-labelledby="faq-title">
+  <div class="et-container inner">
+    <div class="intro">
+      <span class="et-label">Питання</span>
+      <h2 class="et-h2" id="faq-title">Що питають перед стартом</h2>
+      <p>Не знайшли свого питання? Відповімо разом із першим розрахунком.</p>
+    </div>
+    <div class="list">
+      @for (item of items; track item.q; let first = $first) {
+        <details [open]="first">
+          <summary>{{ item.q }}<span class="mark et-num" aria-hidden="true">+</span></summary>
+          <p>{{ item.a }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

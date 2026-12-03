@@ -33,6 +33,8 @@ jobs:
           # Vite base path (use / on a custom domain).
           VITE_BASE: ${{ vars.BASE }}
           VITE_SITE_URL: ${{ vars.SITE_URL }}
+          # BerryTrace CRM lead endpoint for the EnergyTrace list.
+          VITE_LEADS_URL: ${{ vars.LEADS_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

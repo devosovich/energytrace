@@ -1,0 +1,107 @@
+:host {
+  display: contents;
+}
+
+.banner {
+  position: fixed;
+  right: var(--et-gutter);
+  bottom: 20px;
+  left: var(--et-gutter);
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: 18px 20px;
+  border: 1px solid rgba(200, 240, 60, 0.35);
+  border-radius: 18px;
+  background: var(--et-night);
+  box-shadow: 0 18px 50px rgba(2, 10, 14, 0.5);
+  color: var(--et-on-dark);
+  animation: rise 0.35s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--et-paper);
+  font-size: 15px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--et-impulse);
+}
+
+p {
+  margin: 0;
+  color: var(--et-on-dark-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* All three look the same: no choice is made to look like the "right" one. */
+.btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1.5px solid rgba(230, 236, 232, 0.28);
+  border-radius: 12px;
+  background: var(--et-graphite);
+  color: var(--et-paper);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--et-impulse);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 16px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

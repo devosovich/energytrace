@@ -1,54 +1,42 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { Finance } from './finance';
 
 describe('Finance', () => {
-  let fixture: ComponentFixture<Finance>;
   let element: HTMLElement;
-
-  const tabs = () => [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-  const panel = () => element.querySelector<HTMLElement>('[role="tabpanel"]')!;
-  const selected = () => tabs().map((tab) => tab.getAttribute('aria-selected'));
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    fixture = TestBed.createComponent(Finance);
+    const fixture = TestBed.createComponent(Finance);
     element = fixture.nativeElement;
     await fixture.whenStable();
   });
 
-  it('selects paying from savings first and shows its rows', () => {
-    expect(selected()).toEqual(['false', 'false', 'true']);
-    expect(tabs().map((tab) => tab.tabIndex)).toEqual([-1, -1, 0]);
-    expect(panel().querySelector('h3')!.textContent).toBe('Оплата з економії');
-    expect(panel().textContent).toContain('0 грн');
-    expect(panel().getAttribute('aria-labelledby')).toBe(tabs()[2].id);
+  it('asks about working capital and links the consultation button to the lead form', () => {
+    expect(element.querySelector('h2')!.textContent).toBe('Не хочете заморожувати обіговий капітал?');
+    const cta = element.querySelector<HTMLAnchorElement>('a.cta')!;
+    expect(cta.textContent).toContain('Консультація з фінансування');
+    expect(cta.getAttribute('href')).toBe('/#engineer');
   });
 
-  it('switches the panel on click', async () => {
-    tabs()[0].click();
-    await fixture.whenStable();
-
-    expect(selected()).toEqual(['true', 'false', 'false']);
-    expect(panel().querySelector('h3')!.textContent).toBe('Власні кошти');
-    expect(panel().querySelectorAll('.row')).toHaveLength(4);
-    expect(panel().textContent).toContain('100% вартості');
+  it('shows three numbered steps with the first highlighted', () => {
+    const steps = [...element.querySelectorAll('.how li')];
+    expect(steps.map((li) => li.querySelector('strong')!.textContent)).toEqual([
+      'Консультація',
+      'Підбір рішення',
+      'Реалізація',
+    ]);
+    expect(steps.map((li) => li.querySelector('.n')!.textContent)).toEqual(['1', '2', '3']);
+    expect(steps[0].classList).toContain('first');
   });
 
-  it('moves between tabs with the arrow, Home and End keys', async () => {
-    const press = async (key: string) => {
-      tabs().find((tab) => tab.tabIndex === 0)!.dispatchEvent(new KeyboardEvent('keydown', { key }));
-      await fixture.whenStable();
-    };
-
-    await press('ArrowDown');
-    expect(selected()).toEqual(['true', 'false', 'false']);
-    await press('ArrowUp');
-    expect(selected()).toEqual(['false', 'false', 'true']);
-    await press('Home');
-    expect(selected()).toEqual(['true', 'false', 'false']);
-    await press('End');
-    expect(selected()).toEqual(['false', 'false', 'true']);
+  it('shows three benefit cards and no model switcher', () => {
+    expect([...element.querySelectorAll('.benefits h3')].map((h) => h.textContent)).toEqual([
+      'Фінансування під проєкт',
+      'Повний супровід',
+      'Один підрядник',
+    ]);
+    expect(element.querySelector('[role="tab"], [role="tablist"]')).toBeNull();
   });
 });

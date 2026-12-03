@@ -5,6 +5,10 @@ const LIME = '200, 240, 60';
 const SUN = '255, 176, 32';
 const GRID = '76, 195, 240';
 const ALERT = '255, 155, 133';
+/** Node plates use the label face (Tektur 500). */
+const LABEL_FONT = '500 10px Tektur, system-ui, sans-serif';
+const STATE_FONT = '500 9px Tektur, system-ui, sans-serif';
+
 const NIGHT = '#0b1e26';
 
 type RouteName = 'solar' | 'grid' | 'storage' | 'load';
@@ -167,9 +171,10 @@ export class FlowPainter {
     const context = this.context;
     context.save();
     context.globalAlpha = alpha;
-    context.font = "500 10px 'Martian Mono', ui-monospace, monospace";
+    setSpacing(context);
+    context.font = LABEL_FONT;
     const nameWidth = context.measureText(name).width;
-    context.font = "400 9px 'Martian Mono', ui-monospace, monospace";
+    context.font = STATE_FONT;
     const stateWidth = state ? context.measureText(state).width : 0;
     const width = Math.max(nameWidth, stateWidth) + 24;
     const height = state ? 38 : 26;
@@ -187,11 +192,11 @@ export class FlowPainter {
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = `rgb(${color})`;
-    context.font = "500 10px 'Martian Mono', ui-monospace, monospace";
+    context.font = LABEL_FONT;
     context.fillText(name, x + width / 2, y + (state ? 13 : height / 2 + 1));
     if (state) {
       context.fillStyle = '#a9b8be';
-      context.font = "400 9px 'Martian Mono', ui-monospace, monospace";
+      context.font = STATE_FONT;
       context.fillText(state, x + width / 2, y + 27);
     }
     context.restore();
@@ -218,4 +223,9 @@ export class FlowPainter {
     this.context.arc(point.x, point.y, radius, 0, Math.PI * 2);
     this.context.fill();
   }
+}
+
+/** Letter-spacing .02em of the label face, where the canvas supports it. */
+function setSpacing(context: CanvasRenderingContext2D): void {
+  if ('letterSpacing' in context) context.letterSpacing = '0.2px';
 }

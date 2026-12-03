@@ -9,10 +9,8 @@ export const SITE_CONFIG = {
   contactEmail: 'sales@energytrace.com.ua',
 
   salesPhone: { label: '+380 [00] 000 00 00', href: 'tel:+380000000000' },
-  servicePhone: { label: '+380 [00] 000 00 01', href: 'tel:+380000000001' },
 
   telegramUrl: 'https://t.me/',
   whatsappUrl: 'https://wa.me/',
-  linkedinUrl: 'https://www.linkedin.com/',
   sisterBrandUrl: 'https://berrytrace.com/',
 } as const;

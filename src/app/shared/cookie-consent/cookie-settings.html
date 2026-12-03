@@ -1,0 +1,48 @@
+<dialog
+  #dialog
+  class="et-dark"
+  aria-labelledby="cookie-title"
+  aria-describedby="cookie-intro"
+  (close)="onClose()"
+  (click)="onBackdrop($event)"
+>
+  <div class="panel">
+    <div class="head">
+      <h2 id="cookie-title">Налаштування cookies</h2>
+      <button type="button" class="close" aria-label="Закрити" (click)="consent.closeSettings()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <p id="cookie-intro" class="intro">Оберіть, що дозволити. Вибір можна змінити в будь-який момент.</p>
+
+    <ul class="options">
+      <li>
+        <div class="copy">
+          <label for="cookie-necessary">Необхідні</label>
+          <span id="cookie-necessary-hint">Потрібні для роботи сайту і форми. Завжди ввімкнені.</span>
+        </div>
+        <input id="cookie-necessary" type="checkbox" role="switch" checked disabled aria-describedby="cookie-necessary-hint" />
+      </li>
+      <li>
+        <div class="copy">
+          <label for="cookie-analytics">Аналітика</label>
+          <span id="cookie-analytics-hint">Допомагає зрозуміти, як користуються сайтом. Вимкнено, доки ви не дозволите.</span>
+        </div>
+        <input
+          id="cookie-analytics"
+          type="checkbox"
+          role="switch"
+          aria-describedby="cookie-analytics-hint"
+          [checked]="analytics()"
+          (change)="toggleAnalytics($event)"
+        />
+      </li>
+    </ul>
+
+    <div class="buttons">
+      <button type="button" class="btn" (click)="consent.save(analytics())">Зберегти вибір</button>
+      <button type="button" class="btn" (click)="consent.acceptAll()">Прийняти всі</button>
+      <button type="button" class="btn" (click)="consent.essentialOnly()">Лише необхідні</button>
+    </div>
+  </div>
+</dialog>

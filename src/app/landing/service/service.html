@@ -1,0 +1,29 @@
+<section class="service" id="service" aria-labelledby="service-title">
+  <div class="et-container inner">
+    <div class="title">
+      <span class="et-label">Документи і сервіс</span>
+      <h2 class="et-h2" id="service-title">Бюрократія — на нас. <span class="et-marker">Сервіс — 24/7.</span></h2>
+    </div>
+    <div class="panels">
+      <article class="docs">
+        <h3>Документи й підключення під ключ</h3>
+        <ul>
+          @for (item of documents; track item) {
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg>{{ item }}
+            </li>
+          }
+        </ul>
+        <p>Знаємо вимоги й процедури, тож підключення не зависає на погодженнях.</p>
+      </article>
+      <article class="care et-dark">
+        <h3>Сервіс після запуску</h3>
+        <ul>
+          @for (item of care; track item.title) {
+            <li><strong>{{ item.title }}</strong><span>{{ item.text }}</span></li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

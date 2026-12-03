@@ -16,42 +16,6 @@ h2.et-h2 {
   line-height: 1.1;
 }
 
-.person {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 18px;
-  background: var(--et-graphite);
-}
-
-.avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #2a4552;
-  color: var(--et-on-dark-link);
-  font-family: var(--et-font-mono);
-  font-size: 9px;
-}
-
-.person-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.person-text strong {
-  color: var(--et-paper);
-}
-
-.person-text span {
-  color: var(--et-on-dark-muted);
-  font-size: 14px;
-}
-
 .form {
   --et-focus: var(--et-night);
   display: flex;
@@ -101,6 +65,30 @@ input + label,
   font-weight: 600;
 }
 
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.send-status {
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.send-error {
+  color: #a8321c;
+}
+
+.send-error a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .submit {
   min-height: 58px;
   margin-top: 16px;
@@ -141,16 +129,4 @@ input + label,
 
 .success p {
   margin: 0;
-}
-
-.fallback {
-  margin: 16px 0 0;
-  color: var(--et-muted);
-  font-size: 13px;
-}
-
-.fallback a {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }

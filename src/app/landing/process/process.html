@@ -1,17 +1,40 @@
-<section class="et-light" id="process" aria-labelledby="process-title">
+<section class="et-dark" id="process" aria-labelledby="process-title">
   <div class="et-container inner">
     <div class="title">
-      <span class="et-label">05 Як працюємо</span>
-      <h2 class="et-h2" id="process-title">Графік у днях, а не «в найкоротші терміни»</h2>
+      <span class="et-label">Як працюємо</span>
+      <h2 class="et-h2" id="process-title">Шість кроків. <span class="et-signal">Один підрядник.</span></h2>
     </div>
     <ol>
-      @for (step of steps; track step.title) {
-        <li>
-          <span class="dot" aria-hidden="true"></span>
-          <span class="day">{{ step.day }}</span>
-          <strong>{{ step.title }}</strong>
+        <li class="first">
+          <span class="num">01</span>
+          <strong>Аналіз</strong>
+          <span class="desc">Споживання, майданчик, попередній розрахунок.</span>
         </li>
-      }
+        <li>
+          <span class="num">02</span>
+          <strong>Проєкт</strong>
+          <span class="desc">Технічне рішення і фінмодель.</span>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <strong>Фінансування</strong>
+          <span class="desc">Підбираємо модель і ведемо оформлення.</span>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <strong>Постачання</strong>
+          <span class="desc">Сертифіковане обладнання від виробників.</span>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <strong>Монтаж</strong>
+          <span class="desc">За стандартами і в погоджені терміни.</span>
+        </li>
+        <li>
+          <span class="num">06</span>
+          <strong>Запуск</strong>
+          <span class="desc">Підключення до мережі і моніторинг 24/7.</span>
+        </li>
     </ol>
   </div>
 </section>

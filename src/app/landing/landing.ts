@@ -5,12 +5,13 @@ import { ActivatedRoute } from '@angular/router';
 import { Seo, organizationJsonLd } from '../seo';
 import { SiteFooter } from '../shared/site-footer/site-footer';
 import { SiteHeader } from '../shared/site-header/site-header';
-import { Cases } from './cases/cases';
 import { Engineer } from './engineer/engineer';
+import { Faq } from './faq/faq';
 import { Finance } from './finance/finance';
 import { Hero } from './hero/hero';
 import { Process } from './process/process';
 import { Products } from './products/products';
+import { Service } from './service/service';
 import { Storage } from './storage/storage';
 
 /**
@@ -22,7 +23,7 @@ import { Storage } from './storage/storage';
  */
 @Component({
   selector: 'app-landing',
-  imports: [SiteHeader, Hero, Products, Storage, Cases, Finance, Process, Engineer, SiteFooter],
+  imports: [SiteHeader, Hero, Products, Storage, Finance, Process, Service, Faq, Engineer, SiteFooter],
   template: `
     <app-site-header />
     <main>
@@ -34,13 +35,16 @@ import { Storage } from './storage/storage';
         <app-storage data-reveal />
       }
       @defer (on immediate; hydrate on viewport) {
-        <app-cases data-reveal />
-      }
-      @defer (on immediate; hydrate on viewport) {
         <app-finance data-reveal />
       }
       @defer (on immediate; hydrate on viewport) {
         <app-process data-reveal />
+      }
+      @defer (on immediate; hydrate on viewport) {
+        <app-service data-reveal />
+      }
+      @defer (on immediate; hydrate on viewport) {
+        <app-faq data-reveal />
       }
       @defer (on immediate; hydrate on viewport) {
         <app-engineer data-reveal />
@@ -67,7 +71,7 @@ export default class Landing {
     inject(Seo).set({
       title: 'EnergyTrace — енергія, яку видно',
       description:
-        'Сонячні станції та системи накопичення енергії для агро, переробки й промисловості від 100 кВт. Від аудиту до сервісу, з живим моніторингом кожного кіловата.',
+        'Сонячні електростанції та системи накопичення енергії для агро, переробки й промисловості від 100 кВт. Проєкт, фінансування, монтаж і сервіс — під ключ.',
       jsonLd: organizationJsonLd(),
     });
 

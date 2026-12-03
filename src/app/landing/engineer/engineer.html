@@ -1,21 +1,17 @@
 <section class="et-dark" id="engineer" aria-labelledby="engineer-title">
   <div class="et-container inner">
     <div class="text">
-      <span class="et-label">06 Інженер замість калькулятора</span>
+      <span class="et-label">Персональний розрахунок</span>
       <h2 class="et-h2" id="engineer-title">Три поля. Один дзвінок. <span class="et-signal">Розрахунок за 1 день.</span></h2>
-      <div class="person">
-        <div class="avatar">[фото]</div>
-        <div class="person-text"><strong>[Ім’я], головний інженер</strong><span>Передзвонить особисто й попросить погодинні дані лічильника</span></div>
-      </div>
     </div>
 
     <!-- method="dialog" outside a dialog never navigates, so a submit before hydration cannot put the fields into the URL. -->
-    <form class="form" method="dialog" novalidate aria-labelledby="engineer-title" (submit)="submit($event)">
+    <form class="form" method="dialog" novalidate aria-labelledby="engineer-title" [attr.aria-busy]="sending() || null" (submit)="submit($event)">
       @if (done()) {
         <div class="success" role="status" tabindex="-1">
           <span class="success-mark" aria-hidden="true">✓</span>
           <strong>Дякуємо, {{ name().trim() }}!</strong>
-          <p>Дані заповнено правильно.</p>
+          <p>Заявку отримано. Інженер зателефонує, щоб уточнити дані для розрахунку.</p>
         </div>
       } @else {
         <label for="lead-name">Ім’я</label>
@@ -28,8 +24,8 @@
         }
 
         <label for="lead-phone">Телефон</label>
-        <input id="lead-phone" type="tel" name="phone" autocomplete="tel" placeholder="+380" required
-          [value]="phone()" (input)="phone.set(value($event))"
+        <input id="lead-phone" type="tel" name="phone" autocomplete="tel" placeholder="+380 (__) ___-__-__" required
+          [value]="phone()" (input)="phoneInput($event)"
           [attr.aria-invalid]="errors().phone ? true : null"
           [attr.aria-describedby]="errors().phone ? 'lead-phone-error' : null" />
         @if (errors().phone) {
@@ -44,10 +40,16 @@
         @if (errors().object) {
           <span class="error" id="lead-object-error">{{ errors().object }}</span>
         }
+        <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+          [value]="website()" (input)="website.set(value($event))" />
+        @if (sending()) {
+          <p class="send-status" role="status">Надсилаємо заявку…</p>
+        } @else if (sendError()) {
+          <p class="send-status send-error" role="alert">{{ sendError() }}</p>
+        }
 
-        <button type="submit" class="et-btn submit">Отримати дзвінок інженера</button>
+        <button type="submit" class="et-btn submit">Отримати розрахунок за 1 день</button>
       }
-      <p class="fallback">Або напишіть: <a [href]="config.telegramUrl" target="_blank" rel="noopener">Telegram</a>, <a [href]="emailLink">{{ config.contactEmail }}</a>. Дані — лише для розрахунку.</p>
     </form>
   </div>
 </section>

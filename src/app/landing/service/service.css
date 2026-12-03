@@ -1,0 +1,112 @@
+.service {
+  --et-focus: var(--et-night);
+  border-top: 1px solid var(--et-line);
+  background: var(--et-white);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 22px;
+}
+
+h3 {
+  margin: 0;
+  color: var(--et-night);
+  font-family: var(--et-font-head);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs {
+  background: var(--et-paper);
+}
+
+.docs ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px 20px;
+}
+
+.docs li {
+  display: flex;
+  gap: 10px;
+  color: var(--et-text);
+  font-size: 16px;
+}
+
+.docs li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--et-night);
+}
+
+.docs p {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--et-line);
+  color: var(--et-muted);
+  font-size: 15px;
+}
+
+.care {
+  /* The dark surface class sets the ink background; the section's ring must follow it. */
+  --et-focus: var(--et-impulse);
+}
+
+.care h3 {
+  color: var(--et-paper);
+}
+
+.care ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+
+.care li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--et-graphite);
+}
+
+.care strong {
+  color: var(--et-paper);
+  font-size: 16px;
+}
+
+.care li span {
+  color: var(--et-on-dark-soft);
+  font-size: 14px;
+}

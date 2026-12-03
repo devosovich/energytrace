@@ -95,7 +95,8 @@ export function paintChart(
 
   // Text is drawn unscaled, so that it never gets too small to read on a phone.
   const size = Math.max(9.5, 10 * scale);
-  context.font = `400 ${size}px 'Martian Mono', ui-monospace, monospace`;
+  context.font = `500 ${size}px Tektur, system-ui, sans-serif`;
+  if ('letterSpacing' in context) context.letterSpacing = `${(size * 0.02).toFixed(2)}px`;
   context.textBaseline = 'alphabetic';
   context.fillStyle = MUTED;
   const axisY = top + 166 * scale;
